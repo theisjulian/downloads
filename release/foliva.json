@@ -1,7 +1,7 @@
 {
-  "version": "0.9.21",
+  "version": "0.9.22",
   "tag": "0.9.16",
-  "ref": "ddbf4df5cb8299a695a5ee9063cf757a0898cb7c",
+  "ref": "8601adc7d4b566fef30e8ce93ffaf7a7685eccf5",
   "dry": true,
-  "notes": "Foliva 0.9.21: Bilder bearbeiten, Drehen, Ausrichten, Ebenen und Gruppen, Format übertragen, Sonderzeichen, Als Bild kopieren; Wörter-Leiste; neue Schriften LA, SAS, OpenDyslexic; Buchstabenwolke, Einmaleins-Rätsel, Kärtchen, Domino, Lese-Mal-Blatt, Bingo, Arbeitsplan, Spiegelschrift; Präsentieren und Tafelbild 16:9; Blatt-Check nach Befunden der Lese- und Lernforschung; Piktogramme; mehr Übungsumfang je Aufgabe, Analogieaufgaben, Wortsuchgitter mit Zeilen, Schreibung, Umlauten und Hilfen; genauere Silbentrennung."
+  "notes": "Foliva 0.9.22: Text aus Bild (Texterkennung), Hintergrund entfernen, Arbeitsheft mit Deckblatt und Inhaltsverzeichnis, überarbeitete Ausmalbilder und Piktogramme, Bayern-Bilder und Wortschatz „Bayern und Heimat“, Euro statt Dollar, neue Lesebausteine (Silbenteppich, Lesetreppe, Silbenrätsel, Laufdiktat, Kalender, Einzahl/Mehrzahl, Rechenstrich), Satzzeichen-Übung, genauere Seitenumbrüche."
 }
