@@ -1,0 +1,47 @@
+# Bildschirmfotos der Windows-Installation auf einem echten Windows (zum Prüfen des Aussehens). Auslöser: release/win-shot.json {app, ref}
+# Gebaut wird wie im Release unter Linux (makensis), angesehen unter Windows.
+name: Windows-Installation ansehen
+on:
+  push:
+    branches: [main]
+    paths: ['release/win-shot.json']
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: site }
+      - name: Auftrag lesen
+        id: req
+        run: for k in app ref version; do echo "$k=$(jq -r .$k site/release/win-shot.json)" >> "$GITHUB_OUTPUT"; done
+      - uses: actions/checkout@v4
+        with: { repository: theisjulian/theis-quelle, ref: '${{ steps.req.outputs.ref }}', token: '${{ secrets.QUELLE_TOKEN }}', path: q }
+      - name: Bauen
+        run: |
+          sudo apt-get install -y -qq nsis >/dev/null
+          R="$PWD/q/${{ steps.req.outputs.app }}"; N=$(ls "$R"/tools/win/*.nsi | head -1); mkdir -p out
+          makensis -V2 -DVERSION="${{ steps.req.outputs.version }}" -DSRC="$R/src" -DROOT="$R" -DOUTFILE="$PWD/out/setup.exe" "$N"
+      - uses: actions/upload-artifact@v4
+        with: { name: setup, path: out/setup.exe, retention-days: 1 }
+  shot:
+    needs: build
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: setup, path: out }
+      - name: Durchklicken
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          function Shot($n) { Start-Sleep -Milliseconds 1500; $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height; $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size); $bmp.Save("$PWD\out\$n.png"); }
+          $p = Start-Process "$PWD\out\setup.exe" -PassThru; Start-Sleep 6
+          $ws = New-Object -ComObject WScript.Shell
+          Shot "1-start"; $ws.AppActivate($p.Id) | Out-Null; $ws.SendKeys("{ENTER}"); Start-Sleep -Milliseconds 400; Shot "2-laeuft"; Start-Sleep 8; Shot "3-fertig"
+          $ws.AppActivate($p.Id) | Out-Null; $ws.SendKeys(" "); Start-Sleep -Milliseconds 300; $ws.SendKeys("{ENTER}"); Start-Sleep 3; Shot "4-nach"
+          $u = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter "*deinstallieren.exe" | Select-Object -First 1
+          if ($u) { $q = Start-Process $u.FullName -PassThru; Start-Sleep 6; Shot "5-entfernen"; $ws.AppActivate($q.Id) | Out-Null; $ws.SendKeys("{ENTER}"); Start-Sleep 8; Shot "6-entfernt" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: win-shot, path: out/*.png, retention-days: 5 }
