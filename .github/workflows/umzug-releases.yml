@@ -1,0 +1,55 @@
+# Einmalig: kopiert alle Releases (Titel, Text, Dateien) aus theisjulian/app hierher. Wird danach gelöscht.
+name: Umzug Releases
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/umzug-releases.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: umzug-releases, cancel-in-progress: false }
+jobs:
+  copy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SRC: theisjulian/app
+    steps:
+      - name: Kopieren
+        run: |
+          set -uo pipefail
+          R="$GITHUB_REPOSITORY"; LATEST=$(gh api repos/$SRC/releases/latest --jq .tag_name)
+          # Lesen braucht das alte Repository als öffentlich; Entwürfe sieht nur ein Token mit Zugriff, sie werden übersprungen
+          gh api "repos/$SRC/releases?per_page=100" > rel.json
+          fail=0
+          for i in $(jq -r 'to_entries | reverse | .[].key' rel.json); do
+            r=$(jq ".[$i]" rel.json); tag=$(jq -r .tag_name <<<"$r"); name=$(jq -r .name <<<"$r")
+            [ "$(jq -r .draft <<<"$r")" = true ] && { echo "Entwurf übersprungen: $tag"; continue; }
+            echo "::group::$tag – $name"
+            jq -r '.body // ""' <<<"$r" > notes.md
+            pre=(); [ "$(jq -r .prerelease <<<"$r")" = true ] && pre=(--prerelease)
+            lat=--latest=false; [ "$tag" = "$LATEST" ] && lat=--latest
+            gh release view "$tag" -R "$R" >/dev/null 2>&1 || gh release create "$tag" -R "$R" --title "$name" -F notes.md "${pre[@]}" $lat || { fail=1; echo "::endgroup::"; continue; }
+            rm -rf a && mkdir a
+            for n in $(jq -r '.assets[].name' <<<"$r"); do
+              have=$(gh api "repos/$R/releases/tags/$tag" --jq ".assets[] | select(.name==\"$n\" and .state==\"uploaded\") | .size")
+              want=$(jq -r ".assets[] | select(.name==\"$n\") | .size" <<<"$r")
+              [ "$have" = "$want" ] && { echo "schon da: $n"; continue; }
+              url=$(jq -r ".assets[] | select(.name==\"$n\") | .browser_download_url" <<<"$r")
+              ok=0; for t in 1 2 3 4; do curl -fsSL --retry 3 -o "a/$n" "$url" && [ "$(stat -c %s "a/$n")" = "$want" ] && { ok=1; break; }; sleep $((t*15)); done
+              [ $ok = 1 ] || { echo "::error::Laden fehlgeschlagen: $tag/$n"; fail=1; continue; }
+              ok=0; for t in 1 2 3 4 5; do gh release upload "$tag" "a/$n" -R "$R" --clobber && { ok=1; break; }; sleep 5
+                s=$(gh api "repos/$R/releases/tags/$tag" --jq ".assets[] | select(.name==\"$n\" and .state==\"uploaded\") | .size" || true); [ "$s" = "$want" ] && { ok=1; break; }; sleep $((t*20)); done
+              [ $ok = 1 ] && echo "kopiert: $n ($want Bytes)" || { echo "::error::Hochladen fehlgeschlagen: $tag/$n"; fail=1; }
+              rm -f "a/$n"
+            done
+            echo "::endgroup::"
+          done
+          # Kontrolle: jede Datei mit gleicher Größe vorhanden
+          gh api "repos/$R/releases?per_page=100" > neu.json
+          miss=$(jq -r --slurpfile n neu.json '.[] | select(.draft|not) | .tag_name as $t | .assets[] | "\($t)/\(.name)/\(.size)"' rel.json | sort > alt.txt; jq -r '.[] | .tag_name as $t | .assets[] | select(.state=="uploaded") | "\($t)/\(.name)/\(.size)"' neu.json | sort > neu.txt; comm -23 alt.txt neu.txt)
+          echo "Alt: $(wc -l < alt.txt) Dateien, neu: $(wc -l < neu.txt) Dateien"
+          [ -z "$miss" ] || { echo "::error::Fehlt noch:"; echo "$miss"; exit 1; }
+          [ $fail = 0 ] || exit 1
+          echo "Alles kopiert."
