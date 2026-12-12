@@ -1,7 +1,7 @@
 {
-  "version": "0.9.22",
+  "version": "0.9.23",
   "tag": "0.9.16",
-  "ref": "8601adc7d4b566fef30e8ce93ffaf7a7685eccf5",
+  "ref": "4f215dedd19cbcb0eaf0a62611d9f422d640dc59",
   "dry": true,
-  "notes": "Foliva 0.9.22: Text aus Bild (Texterkennung), Hintergrund entfernen, Arbeitsheft mit Deckblatt und Inhaltsverzeichnis, überarbeitete Ausmalbilder und Piktogramme, Bayern-Bilder und Wortschatz „Bayern und Heimat“, Euro statt Dollar, neue Lesebausteine (Silbenteppich, Lesetreppe, Silbenrätsel, Laufdiktat, Kalender, Einzahl/Mehrzahl, Rechenstrich), Satzzeichen-Übung, genauere Seitenumbrüche."
+  "notes": "Foliva 0.9.23: Text aus Bild (Texterkennung), Hintergrund entfernen, Arbeitsheft mit Deckblatt und Inhaltsverzeichnis, überarbeitete Ausmalbilder und Piktogramme, Bayern-Bilder und Wortschatz „Bayern und Heimat“, Euro statt Dollar, neue Lesebausteine (Silbenteppich, Lesetreppe, Silbenrätsel, Laufdiktat, Kalender, Einzahl/Mehrzahl, Rechenstrich), Satzzeichen-Übung, genauere Seitenumbrüche. Korrekturen aus dem Praxistest: Wochenplan, Rechenstrich, Parallelversion, Bingo bis 32 Karten, Englisch-Bausteine, Vorlagensuche."
 }
