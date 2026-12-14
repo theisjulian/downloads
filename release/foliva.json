@@ -2,6 +2,6 @@
   "version": "0.9.26",
   "tag": "0.9.16",
   "ref": "b9d4af66f65245767f4ab171d128713ca2b53312",
-  "dry": true,
+  "dry": false,
   "notes": "Foliva 0.9.26: Ordner in „Meine Materialien“ (anlegen, umbenennen, Materialien hineinziehen), mehrere Materialien auf einmal auswählen und verschieben, als Arbeitsheft bündeln, exportieren oder löschen – mit „Rückgängig“. Sortieren und kompakte Listenansicht. Ruhigeres, besser lesbares Aussehen (Farbwelt „Ruhig“), das bisherige Aussehen bleibt als „Glas“ wählbar; dazu hell oder dunkel und drei Schriften für die Oberfläche. Dazu aus 0.9.25: doppelte Sicherung in iCloud, OneDrive, Dropbox, Google Drive oder auf einem USB-Stick, eigene Arbeitssymbole, Handbuch mit Quellenverzeichnis. Ihre Materialien bleiben beim Update erhalten."
 }
