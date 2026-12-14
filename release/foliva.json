@@ -1,7 +1,7 @@
 {
-  "version": "0.9.24",
+  "version": "0.9.25",
   "tag": "0.9.16",
-  "ref": "dd6bada20d7ecffcaf15421e8b7844d46e2923e2",
+  "ref": "8ab0dc97e45466c8acb0b256b4153d8daa07df15",
   "dry": true,
-  "notes": "Foliva 0.9.24: Text aus Bild (Texterkennung), Hintergrund entfernen, Arbeitsheft mit Deckblatt und Inhaltsverzeichnis, überarbeitete Ausmalbilder und Piktogramme, Bayern-Bilder und Wortschatz „Bayern und Heimat“, Euro statt Dollar, neue Lesebausteine (Silbenteppich, Lesetreppe, Silbenrätsel, Laufdiktat, Kalender, Einzahl/Mehrzahl, Rechenstrich), Satzzeichen-Übung, genauere Seitenumbrüche. Korrekturen aus dem Praxistest: Wochenplan, Rechenstrich, Parallelversion, Bingo bis 32 Karten, Englisch-Bausteine, Vorlagensuche. Korrekturen aus der Abnahmeprüfung: Silbentrennung bei y (Bay-ern), „Bild fehlt“-Hinweis, Öffnen aus der Bibliothek, Überschriften nie allein unten auf der Seite, Lehrerseiten nur im Lösungsblatt, sauberere Seitenumbrüche."
+  "notes": "Foliva 0.9.25: Zweite Sicherung in iCloud, OneDrive, Dropbox, Google Drive oder auf einem USB-Stick (mit Nachfrage, Statuszeile und Zurückholen auf einem neuen Computer), eigene Arbeitssymbole, Aufgabennummer im Kreis, Sterne für die Schwierigkeit, Blattnummer und Themenbild im Kopf, Selbsteinschätzung mit drei Gesichtern, ausgebautes Handbuch mit Quellenverzeichnis, ganz auf die Grundschule ausgerichtet. Korrekturen aus dem Stresstest: Sachaufgaben ohne Platzhalter und mit stimmigen Zahlen, PDF-Titel, verständliche Fehlermeldungen beim Speichern und Einlesen, Bilder (SVG, HEIC, TIFF), weniger Speicherbedarf, Pfeiltasten für mehrere Bausteine, sauberere Seitenumbrüche, gleichmäßige Ziffernabstände in der Grundschrift."
 }
