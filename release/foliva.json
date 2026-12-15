@@ -1,7 +1,7 @@
 {
-  "version": "0.9.26",
+  "version": "0.9.27",
   "tag": "0.9.16",
-  "ref": "b9d4af66f65245767f4ab171d128713ca2b53312",
-  "dry": false,
-  "notes": "Foliva 0.9.26: Ordner in „Meine Materialien“ (anlegen, umbenennen, Materialien hineinziehen), mehrere Materialien auf einmal auswählen und verschieben, als Arbeitsheft bündeln, exportieren oder löschen – mit „Rückgängig“. Sortieren und kompakte Listenansicht. Ruhigeres, besser lesbares Aussehen (Farbwelt „Ruhig“), das bisherige Aussehen bleibt als „Glas“ wählbar; dazu hell oder dunkel und drei Schriften für die Oberfläche. Dazu aus 0.9.25: doppelte Sicherung in iCloud, OneDrive, Dropbox, Google Drive oder auf einem USB-Stick, eigene Arbeitssymbole, Handbuch mit Quellenverzeichnis. Ihre Materialien bleiben beim Update erhalten."
+  "ref": "eb4f377a73807d47871e7555e83b0384be558314",
+  "dry": true,
+  "notes": "Foliva 0.9.27: Die Schulschriften DR Buch und VA Plus von Rainer Will (Will Software) sind jetzt mitgeliefert – mit freundlicher Genehmigung von Rainer Will, in Normal, Fett, gepunktet und als Umriss. DR Buch zeigt die bayerischen Buchstabenformen und ist die neue Standardschrift für Grundschul-Materialien; VA Plus verbindet die Buchstaben nach LehrplanPLUS. Dazu aus 0.9.26: Ordner und Mehrfachauswahl in „Meine Materialien“, ruhigeres Aussehen. Ihre Materialien bleiben beim Update erhalten und behalten ihre Schrift."
 }
