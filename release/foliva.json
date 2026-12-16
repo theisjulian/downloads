@@ -1,7 +1,7 @@
 {
-  "version": "0.9.27",
+  "version": "0.9.28",
   "tag": "0.9.16",
-  "ref": "eb4f377a73807d47871e7555e83b0384be558314",
+  "ref": "23b808bf7d077ea1c6e9ea987b6d0064c92394af",
   "dry": true,
-  "notes": "Foliva 0.9.27: Die Schulschriften DR Buch und VA Plus von Rainer Will (Will Software) sind jetzt mitgeliefert – mit freundlicher Genehmigung von Rainer Will, in Normal, Fett, gepunktet und als Umriss. DR Buch zeigt die bayerischen Buchstabenformen und ist die neue Standardschrift für Grundschul-Materialien; VA Plus verbindet die Buchstaben nach LehrplanPLUS. Dazu aus 0.9.26: Ordner und Mehrfachauswahl in „Meine Materialien“, ruhigeres Aussehen. Ihre Materialien bleiben beim Update erhalten und behalten ihre Schrift."
+  "notes": "Foliva 0.9.28: Die Schulschriften DR Buch und VA Plus von Rainer Will (Will Software) sind mitgeliefert – mit freundlicher Genehmigung von Rainer Will; DR Buch ist die neue Standardschrift für die Grundschule, eine eigene Standardschrift lässt sich direkt am Blatt festlegen. Außerdem: Die Tab-Taste rückt im Text ein wie in Word, Tabs bleiben auch bei vielen offenen Materialien übersichtlich (Liste aller Tabs, Verschieben, Rechtsklick), und Foliva fängt Anzeigefehler ab. Deine Materialien bleiben beim Update erhalten."
 }
