@@ -1,7 +1,7 @@
 {
-  "version": "1.1.21",
+  "version": "1.1.22",
   "tag": "1.1",
-  "ref": "794e3562b3c8fad04b0746b30844ce1a993f874c",
-  "dry": false,
-  "notes": "Ausdrucke noch sauberer: Kommazahlen einheitlich (z. B. 15,0), „NT“ fest in der Spalte."
+  "ref": "cddd0cac84b6cd6f73d0d6636b5927cff593073a",
+  "dry": true,
+  "notes": "Punkte eingeben übersichtlicher: aktuelle Zeile markiert, ← → zwischen den Feldern; Schreibaufgabe direkt beim Anlegen."
 }
