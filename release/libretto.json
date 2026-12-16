@@ -2,6 +2,6 @@
   "version": "1.1.22",
   "tag": "1.1",
   "ref": "cddd0cac84b6cd6f73d0d6636b5927cff593073a",
-  "dry": true,
+  "dry": false,
   "notes": "Punkte eingeben übersichtlicher: aktuelle Zeile markiert, ← → zwischen den Feldern; Schreibaufgabe direkt beim Anlegen."
 }
