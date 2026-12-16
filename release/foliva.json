@@ -1,7 +1,7 @@
 {
-  "version": "0.9.36",
+  "version": "0.9.38",
   "tag": "0.9.16",
-  "ref": "1cc86b85460a403458e67061e774acc6d2c07648",
+  "ref": "afbe50530f51faae0162b45766115df32726a5d6",
   "dry": true,
-  "notes": "Foliva 0.9.36: Neue Bausteine merken sich die zuletzt gewählten Einstellungen, Lücken im Lückentext setzt man per Klick, dazu Lösungsfeld, Notenschlüssel mit Punktgrenzen, Warnung bei verdeckten Bausteinen, Fassungen in drei Niveaus und in Großdruck. Über 30 neue Bausteine nach dem LehrplanPLUS – vom Schreibkurs mit Startpunkt und Schreibrichtung über Wörtliche Rede, Satzglieder und Die vier Fälle bis zu Würfelgebäuden, Würfelnetzen, Diagrammen, Stromkreis, Verkehrszeichen und Nahrungsketten – und 50 neue Vorlagen. Deine Materialien bleiben beim Update erhalten."
+  "notes": "Foliva 0.9.38: Neue Bausteine merken sich die zuletzt gewählten Einstellungen, Lücken im Lückentext setzt man per Klick, dazu Lösungsfeld, Notenschlüssel mit Punktgrenzen, Warnung bei verdeckten Bausteinen, Fassungen in drei Niveaus und in Großdruck. Rund 45 neue Bausteine nach dem LehrplanPLUS – vom Schreibkurs mit Startpunkt und Schreibrichtung über Wörtliche Rede, Satzglieder und Die vier Fälle bis zu Würfelgebäuden, Würfelnetzen, Diagrammen, Stromkreis, Verkehrszeichen und Nahrungsketten – und 59 neue Vorlagen. Deine Materialien bleiben beim Update erhalten."
 }
