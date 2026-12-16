@@ -1,7 +1,7 @@
 {
-  "version": "0.9.43",
+  "version": "0.9.44",
   "tag": "0.9.16",
-  "ref": "8de74c23e002e900d2b83a62e251fbc0b46f2845",
+  "ref": "49282e6bd4ee534ef0befec4ce8307347054a38a",
   "dry": true,
-  "notes": "Foliva 0.9.42: Fachbegriffe, Schreibweisen und Formen genau nach den bayerischen Vorgaben (ISB) – Gegenwart und 1./2. Vergangenheit, Satzergänzung, Vokal und Konsonant, Stufenschrift 7H 3Z 4E, schriftliches Subtrahieren in der verbindlichen Endform. Neue Bausteine: Rechtschreib-Lücke, Blitzlese-Kärtchen, Fahrplan, Karte mit Legende, Notenlinien, rechte Winkel; Englisch mit verbindlichem Wortschatz und Redemitteln 3/4. Deine Materialien bleiben beim Update erhalten."
+  "notes": "Foliva 0.9.44: Fachbegriffe, Schreibweisen und Formen genau nach den bayerischen Vorgaben (ISB) – Gegenwart und 1./2. Vergangenheit, Satzergänzung, Vokal und Konsonant, Stufenschrift 7H 3Z 4E, schriftliches Subtrahieren in der verbindlichen Endform, Schreibkurs nach den Richtformen. Englisch einsprachig mit Bildern, mit verbindlichem Wortschatz und Redemitteln 3/4. Neue Bausteine: Rechtschreib-Lücke, Blitzlese-Kärtchen, Fahrplan, Karte mit Legende, Notenlinien, rechte Winkel. Deine Materialien bleiben beim Update erhalten."
 }
