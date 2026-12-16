@@ -1,7 +1,7 @@
 {
-  "version": "0.9.40",
+  "version": "0.9.41",
   "tag": "0.9.16",
-  "ref": "22e06f352f53e86d0fc77e61c27efbe441c7dab2",
+  "ref": "99b1e8ac91aed1e496a50ac382320c44614b1dba",
   "dry": true,
-  "notes": "Foliva 0.9.40: Neue Bausteine nach dem LehrplanPLUS – Rechtschreib-Lücke an der Stelle (ie/i, doppelter Mitlaut, ck, tz, ä, äu), Blitzlese-Kärtchen, Fahrplan und Preisliste, Karte mit Legende, Notenlinien mit Violinschlüssel, rechte Winkel – und der verbindliche Englisch-Wortschatz 3/4. Schriftlich rechnen genau nach den bayerischen Endformen, mit farbigen Stellenwerten und „Fehler finden“. Ziffern stehen mittig im Kästchen, Linienstärke fürs ganze Blatt. Deine Materialien bleiben beim Update erhalten."
+  "notes": "Foliva 0.9.41: Fachbegriffe, Schreibweisen und Formen genau nach den bayerischen Vorgaben (ISB): Gegenwart und 1./2. Vergangenheit, Satzergänzung, Vokal und Konsonant; schriftliches Subtrahieren in der verbindlichen Endform; Ziffern nach den Richtformen. Dazu neue Bausteine wie Rechtschreib-Lücke, Blitzlese-Kärtchen, Fahrplan, Karte mit Legende, Notenlinien und rechte Winkel sowie der verbindliche Englisch-Wortschatz 3/4. Deine Materialien bleiben beim Update erhalten."
 }
