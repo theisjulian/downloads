@@ -1,7 +1,7 @@
 {
-  "version": "0.9.28",
+  "version": "0.9.29",
   "tag": "0.9.16",
-  "ref": "23b808bf7d077ea1c6e9ea987b6d0064c92394af",
+  "ref": "994e087e020bb4cb073b0ea027a5012538ef314b",
   "dry": true,
-  "notes": "Foliva 0.9.28: Die Schulschriften DR Buch und VA Plus von Rainer Will (Will Software) sind mitgeliefert – mit freundlicher Genehmigung von Rainer Will; DR Buch ist die neue Standardschrift für die Grundschule, eine eigene Standardschrift lässt sich direkt am Blatt festlegen. Außerdem: Die Tab-Taste rückt im Text ein wie in Word, Tabs bleiben auch bei vielen offenen Materialien übersichtlich (Liste aller Tabs, Verschieben, Rechtsklick), und Foliva fängt Anzeigefehler ab. Deine Materialien bleiben beim Update erhalten."
+  "notes": "Foliva 0.9.29: Neue Bausteine merken sich die zuletzt gewählten Einstellungen, der Zahlenraum lässt sich für mehrere Bausteine zugleich setzen, Lücken im Lückentext setzt man per Klick (auch für Satzzeichen oder Groß/klein). Neu sind ein Lösungsfeld, ein Notenschlüssel mit Punktgrenzen, eine Warnung bei verdeckten oder abgeschnittenen Bausteinen, Fassungen in drei Niveaus und zehn neue Bausteine nach dem LehrplanPLUS (u. a. Verlängern und Ableiten, Wörter trennen, Wörtliche Rede, Verben in Zeitformen, Rechenfehler finden, Zahlen darstellen, Versuchsprotokoll). Deine Materialien bleiben beim Update erhalten."
 }
