@@ -1,0 +1,41 @@
+name: Microsoft-Store-Pakete bauen
+# Auftrag: release/store.json – baut aus den veröffentlichten Windows-Installern MSIX-Pakete
+# für den Microsoft Store und legt sie in den verborgenen Entwurf „store-pakete“.
+# Öffentlich ändert sich nichts.
+on:
+  push:
+    branches: [main]
+    paths: [release/store.json]
+  workflow_dispatch:
+concurrency:
+  group: store-msix
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  msix:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pakete bauen
+        run: python tools/store/make_msix.py
+      - name: Probe-Installation
+        shell: pwsh
+        run: tools/store/smoke_test.ps1
+      - name: In den Entwurf legen
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $exists = gh release view store-pakete --json isDraft 2>$null
+          if (-not $exists) {
+            gh release create store-pakete --draft --title "Microsoft-Store-Pakete (nicht öffentlich)" --notes "Nur zum Hochladen in Partner Center." --target main
+          }
+          Get-ChildItem store-out\*.msix | ForEach-Object { gh release upload store-pakete $_.FullName --clobber }
+          Get-Content store-out\ergebnis.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store-pakete
+          path: store-out/
+          retention-days: 14

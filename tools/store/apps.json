@@ -1,0 +1,14 @@
+{
+  "libretto": { "tag": "1.1", "setup": "Libretto-Windows-Setup.exe", "exe": "Libretto.exe",
+                "displayName": "Libretto – Notenverwaltung",
+                "description": "Noten, Schnitte und Zeugnisnoten für Lehrkräfte am bayerischen Gymnasium." },
+  "voce":     { "tag": "2.0", "setup": "Voce-Windows-Setup.exe", "exe": "Voce.exe",
+                "displayName": "Voce – Mündliche Prüfungen",
+                "description": "Mündliche Prüfungen in den Fremdsprachen planen und mit den ISB-Rastern bewerten." },
+  "aula":     { "tag": "1.4", "setup": "Aula-Windows-Setup.exe", "exe": "Aula.exe",
+                "displayName": "Aula – Unterricht & Gruppen",
+                "description": "Gruppen, Timer, Sitzplan und Stundenplan für den Unterricht." },
+  "foliva":   { "tag": "0.9.16", "setup": "Foliva-Windows-Setup.exe", "exe": "Foliva.exe",
+                "displayName": "Foliva – Arbeitsblätter",
+                "description": "Arbeitsblätter für Grund- und Förderschule gestalten, drucken und sammeln." }
+}
