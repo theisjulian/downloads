@@ -27,7 +27,7 @@ jobs:
           for k in version ref; do echo "$k=$(jq -r .$k $f)" >> "$GITHUB_OUTPUT"; done
           echo "mode=$(jq -r '.mode // "sim"' $f)" >> "$GITHUB_OUTPUT"
           echo "upload=$(jq -r '.upload // false' $f)" >> "$GITHUB_OUTPUT"
-          echo "build=$((100 + ${{ github.run_number }}))" >> "$GITHUB_OUTPUT"
+          echo "build=$((200 + ${{ github.run_number }}))" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
           repository: theisjulian/theis-quelle

@@ -26,7 +26,7 @@ jobs:
           f=site/release/incastro.json
           echo "ref=$(jq -r .ref $f)" >> "$GITHUB_OUTPUT"
           echo "mode=$(jq -r '.mode // "sim"' $f)" >> "$GITHUB_OUTPUT"
-          echo "build=$((100 + ${{ github.run_number }}))" >> "$GITHUB_OUTPUT"
+          echo "build=$((200 + ${{ github.run_number }}))" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
           repository: theisjulian/theis-quelle

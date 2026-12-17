@@ -26,7 +26,7 @@ jobs:
           f=site/release/voce-mas.json
           for k in version ref; do echo "$k=$(jq -r .$k $f)" >> "$GITHUB_OUTPUT"; done
           echo "upload=$(jq -r '.upload // false' $f)" >> "$GITHUB_OUTPUT"
-          echo "build=$((100 + ${{ github.run_number }}))" >> "$GITHUB_OUTPUT"
+          echo "build=$((200 + ${{ github.run_number }}))" >> "$GITHUB_OUTPUT"
       - name: Quellcode holen (privat)
         uses: actions/checkout@v4
         with:
