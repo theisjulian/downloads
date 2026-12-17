@@ -1,7 +1,7 @@
 {
- "version": "2.2.0",
+ "version": "2.2.1",
  "tag": "2.0",
- "ref": "866ee1531c3e9fd03ec8f0dfa1fe5e7b7e9a28e0",
- "dry": false,
- "notes": "Voce 2.2: ruhigeres, besser lesbares Aussehen (neue Farbwelt „Ruhig“, die bisherigen bleiben wählbar) und Bewerten wahlweise als Tabelle wie auf dem ISB-Bogen. Für die Vorbereitung: Aufgaben mit KI vorschlagen lassen und bei der Gruppeneinteilung wählen, ob übrige Personen größere oder kleinere Gruppen bilden. Für den Prüfungstag: Bewerten mit der Tastatur, die Aufgabe jeder Person direkt beim Namen, eine Prüfungsansicht, die über alle Gruppen bleibt, und auf Wunsch eine Teil-Uhr für Monolog und Dialog. Danach: Abschluss-Check vor den Bögen und Worturteile nacheinander durchsehen. Dazu aus 2.1: faire Bewertung, Abgleich in Prüfungsreihenfolge und Speicherstand. Alle Arbeitshilfen einzeln abschaltbar unter Einstellungen → Aussehen. Ihre Klassen und Prüfungen bleiben beim Update erhalten."
+ "ref": "7e4b1c852ad3d114e54009f5468fd84ecee17b60",
+ "dry": true,
+ "notes": "Voce 2.2.1: Drucken unter Windows jetzt mit Seitenansicht (über das PDF-Programm)."
 }
