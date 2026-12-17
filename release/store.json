@@ -1,5 +1,7 @@
 {
   "apps": {
-    "libretto": { "name": "Probe.Libretto", "publisher": "CN=00000000-0000-0000-0000-000000000000", "publisherDisplayName": "theisapps" }
+    "voce":   { "name": "Probe.Voce",   "publisher": "CN=00000000-0000-0000-0000-000000000000", "publisherDisplayName": "theisapps" },
+    "aula":   { "name": "Probe.Aula",   "publisher": "CN=00000000-0000-0000-0000-000000000000", "publisherDisplayName": "theisapps" },
+    "foliva": { "name": "Probe.Foliva", "publisher": "CN=00000000-0000-0000-0000-000000000000", "publisherDisplayName": "theisapps" }
   }
 }
