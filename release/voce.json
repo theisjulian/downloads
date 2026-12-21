@@ -1,7 +1,7 @@
 {
- "version": "2.2.1",
+ "version": "2.2.3",
  "tag": "2.0",
- "ref": "7e4b1c852ad3d114e54009f5468fd84ecee17b60",
- "dry": false,
- "notes": "Voce 2.2.1: Drucken unter Windows jetzt mit Seitenansicht (über das PDF-Programm)."
+ "ref": "ca2ad24d6d6b1c09a1a405bfb87af40b98122a10",
+ "dry": true,
+ "notes": "Voce 2.2.3: Feinschliff für Windows."
 }
