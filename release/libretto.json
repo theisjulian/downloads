@@ -1,7 +1,7 @@
 {
-  "version": "1.1.26",
+  "version": "1.1.27",
   "tag": "1.1",
-  "ref": "44e3f918e1e6ab13f78ca44d1d653c2c35ec2abb",
-  "dry": false,
-  "notes": "Feinschliff: Fächer schneller wählen, neue Kurse öffnen sich gleich, Fehleingaben bleiben markiert."
+  "ref": "0c9fe6440b3040b141463811c8a5fea54201ad9d",
+  "dry": true,
+  "notes": "Punkte je Aufgabe: mehr Zeilen auf einen Blick."
 }
