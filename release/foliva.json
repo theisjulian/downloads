@@ -2,6 +2,6 @@
   "version": "0.9.81",
   "tag": "0.9.16",
   "ref": "22eba965f411c205f0805ad79857faa7372f71ec",
-  "dry": true,
-  "notes": "Foliva 0.9.51: Fachbegriffe, Schreibweisen und Formen genau nach den bayerischen Vorgaben (ISB), Englisch einsprachig mit Bildern, neue Bausteine und viele neue Vorlagen. Neue Schriften Fibel Nord, ABeeZee und Andika. Echte Fotos von Tieren und Pflanzen mit Bildnachweis, neue Abbildungen zum Beschriften, alle Vorlagen geprüft, Fotos auch auf dem ganzen Blatt (Haustiere, Bauernhof, Obst, Gemüse, Wildtiere), echtes Geld zählen. Deine Materialien bleiben beim Update erhalten."
+  "dry": false,
+  "notes": "Foliva 0.9.81: Rund 1.000 Vorlagen, davon über 800 für die Grundschule – Lernbereich für Lernbereich mit dem LehrplanPLUS abgeglichen (Deutsch, Mathematik, Sachunterricht, Englisch, Musik, Kunst, Ethik, Werken und Gestalten); alle Merksätze und Sachaussagen sind im Quellenverzeichnis belegt. Neue Suche mit großer Vorschau, Einfügen-Leiste nach Lernbereichen geordnet. Schulschriften von Rainer Will (VA Plus, DR Buch) und neue Schriften Fibel Nord, ABeeZee und Andika, Schreibkurs nach den Richtformen, echte Fotos und echtes Geld, Punkte sowie Gruppe A und B für Proben, Schrift größer und kleiner per Knopf. Dazu aus 0.9.26: Ordner und Mehrfachauswahl in „Meine Materialien“, Farbwelt „Ruhig“, doppelte Sicherung in iCloud, OneDrive, Dropbox, Google Drive oder auf einem USB-Stick. Ihre Materialien bleiben beim Update erhalten."
 }
