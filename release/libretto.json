@@ -1,7 +1,7 @@
 {
-  "version": "1.1.22",
+  "version": "1.1.23",
   "tag": "1.1",
-  "ref": "cddd0cac84b6cd6f73d0d6636b5927cff593073a",
-  "dry": false,
-  "notes": "Punkte eingeben übersichtlicher: aktuelle Zeile markiert, ← → zwischen den Feldern; Schreibaufgabe direkt beim Anlegen."
+  "ref": "4c0cc6d73bcf1b9902c697c2b80b7ff5f71833e4",
+  "dry": true,
+  "notes": "Besser lesbar: kontrastreichere Beschriftungen, Fußzeile der Ausdrucke einheitlich."
 }
