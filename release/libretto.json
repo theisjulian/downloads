@@ -1,7 +1,7 @@
 {
-  "version": "1.1.23",
+  "version": "1.1.24",
   "tag": "1.1",
-  "ref": "4c0cc6d73bcf1b9902c697c2b80b7ff5f71833e4",
-  "dry": false,
-  "notes": "Besser lesbar: kontrastreichere Beschriftungen, Fußzeile der Ausdrucke einheitlich."
+  "ref": "09b1b5cfc6bd59d05bdf8d76ee695973f91e0ce3",
+  "dry": true,
+  "notes": "Neues Schuljahr beginnen: alte Kurse ins Archiv, Klassen in die nächste Jahrgangsstufe übernehmen."
 }
