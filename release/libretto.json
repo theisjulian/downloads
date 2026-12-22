@@ -2,6 +2,6 @@
   "version": "1.1.24",
   "tag": "1.1",
   "ref": "09b1b5cfc6bd59d05bdf8d76ee695973f91e0ce3",
-  "dry": true,
+  "dry": false,
   "notes": "Neues Schuljahr beginnen: alte Kurse ins Archiv, Klassen in die nächste Jahrgangsstufe übernehmen."
 }
