@@ -1,7 +1,7 @@
 {
-  "version": "1.1.24",
+  "version": "1.1.25",
   "tag": "1.1",
-  "ref": "09b1b5cfc6bd59d05bdf8d76ee695973f91e0ce3",
-  "dry": false,
-  "notes": "Neues Schuljahr beginnen: alte Kurse ins Archiv, Klassen in die nächste Jahrgangsstufe übernehmen."
+  "ref": "33d7da9ea01cc3e475dae9a3220d87accdd82652",
+  "dry": true,
+  "notes": "Eingaben sicherer: Fehleingaben bleiben sichtbar im Feld, Hinweise immer lesbar; Schulaufgaben je Fach richtig vorbelegt."
 }
