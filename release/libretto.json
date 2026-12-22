@@ -2,6 +2,6 @@
   "version": "1.1.25",
   "tag": "1.1",
   "ref": "33d7da9ea01cc3e475dae9a3220d87accdd82652",
-  "dry": true,
+  "dry": false,
   "notes": "Eingaben sicherer: Fehleingaben bleiben sichtbar im Feld, Hinweise immer lesbar; Schulaufgaben je Fach richtig vorbelegt."
 }
