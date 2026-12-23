@@ -1,7 +1,7 @@
 {
-  "version": "1.1.28",
+  "version": "1.1.29",
   "tag": "1.1",
-  "ref": "60f613bedee10d0508bf407dc45021aedf5a5dcd",
-  "dry": false,
-  "notes": "Touch ID: Entsperren nur noch mit dem Fingerabdruck im Vordergrund."
+  "ref": "ec200f99c6e100585292c7aec5e237d701d71d49",
+  "dry": true,
+  "notes": "Noch sicherer: auch zuletzt getippte Noten werden beim Sperren und Beenden gespeichert."
 }
