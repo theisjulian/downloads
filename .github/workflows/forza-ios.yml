@@ -1,0 +1,117 @@
+# forza fürs iPhone (SwiftUI-Hülle um theisapps.de/forza mit Widget, Live-Aktivität, Apple Health) auf einem Mac bauen.
+# Quellcode privat in theis-quelle/forza-ios.
+#   mode "sim":     Simulator-Bau + Bildschirmfotos, ohne Signatur – zum Prüfen, ob alles baut
+#   mode "release": signiert (automatisch, App-Store-Connect-Schlüssel ASC_*), prüfen und zu TestFlight hochladen
+# Ausgelöst durch eine Änderung an release/forza-ios.json: { "ref": "<Commit in theis-quelle>", "mode": "sim"|"release" }
+name: forza iOS
+on:
+  push:
+    branches: [main]
+    paths: ['release/forza-ios.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: forza-ios
+  cancel-in-progress: false
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: site }
+      - name: Auftrag lesen
+        id: req
+        run: |
+          f=site/release/forza-ios.json
+          echo "ref=$(jq -r .ref $f)" >> "$GITHUB_OUTPUT"
+          echo "mode=$(jq -r '.mode // "sim"' $f)" >> "$GITHUB_OUTPUT"
+          echo "build=$((100 + ${{ github.run_number }}))" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: theisjulian/theis-quelle
+          ref: ${{ steps.req.outputs.ref }}
+          token: ${{ secrets.QUELLE_TOKEN }}
+          path: q
+      - name: Werkzeuge und Projekt
+        working-directory: q/forza-ios
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1); [ -n "$X" ] && sudo xcode-select -s "$X"
+          xcodebuild -version
+          brew install xcodegen >/dev/null
+          xcodegen generate
+          mkdir -p /tmp/out
+
+      - name: Simulator-Bau
+        if: steps.req.outputs.mode == 'sim'
+        working-directory: q/forza-ios
+        run: |
+          set -o pipefail
+          xcodebuild -project Forza.xcodeproj -scheme Forza -configuration Debug -sdk iphonesimulator \
+            -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO build 2>&1 | tee /tmp/out/build.log | grep -E "error:|warning: |BUILD" | head -120
+          cp -R /tmp/dd/Build/Products/Debug-iphonesimulator/Forza.app /tmp/out/
+      - name: Bildschirmfotos
+        if: steps.req.outputs.mode == 'sim'
+        run: |
+          set -e; mkdir -p /tmp/out/shots
+          RT=$(xcrun simctl list runtimes | grep -i "iOS" | tail -1 | sed -E 's/.* - (com\.apple[^ ]*).*/\1/')
+          DT=$(xcrun simctl list devicetypes | grep -E "iPhone [0-9]+ Pro \(" | tail -1 | sed -E 's/.*\((com\.apple[^)]*)\).*/\1/')
+          U=$(xcrun simctl create ShotForza "$DT" "$RT"); xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" -b
+          xcrun simctl status_bar "$U" override --time 9:41 --batteryState charged --batteryLevel 100 || true
+          xcrun simctl install "$U" /tmp/out/Forza.app
+          xcrun simctl launch "$U" de.theis.forza >/dev/null
+          sleep 4; xcrun simctl io "$U" screenshot /tmp/out/shots/1-start.png
+          sleep 12; xcrun simctl io "$U" screenshot /tmp/out/shots/2-geladen.png
+          xcrun simctl openurl "$U" "forza://coach" || true
+          sleep 5; xcrun simctl io "$U" screenshot /tmp/out/shots/3-link.png
+          xcrun simctl spawn "$U" log show --last 2m --predicate 'process == "Forza"' --style compact 2>/dev/null | tail -80 > /tmp/out/app-log.txt || true
+          xcrun simctl shutdown "$U" || true
+          rm -rf /tmp/out/Forza.app
+          ls -la /tmp/out/shots
+
+      - name: Archiv bauen (signiert)
+        if: steps.req.outputs.mode == 'release'
+        working-directory: q/forza-ios
+        env:
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          set -o pipefail
+          mkdir -p ~/.appstoreconnect/private_keys && chmod 700 ~/.appstoreconnect/private_keys
+          K=~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8; printf '%s\n' "$ASC_KEY_P8" > "$K"; chmod 600 "$K"
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$K" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+          xcodebuild -project Forza.xcodeproj -scheme Forza -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath /tmp/Forza.xcarchive DEVELOPMENT_TEAM="$TEAM" CURRENT_PROJECT_VERSION="${{ steps.req.outputs.build }}" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" archive 2>&1 | tee /tmp/out/archive.log | grep -E "error:|BUILD|ARCHIVE" | head -80
+          # Archiv ist unsigniert: Fähigkeiten (Health, App Group) per Ad-hoc-Signatur eintragen, die echte Signatur macht Apple beim Export
+          APP=/tmp/Forza.xcarchive/Products/Applications/Forza.app
+          for ex in "$APP"/PlugIns/*.appex; do [ -e "$ex" ] && codesign -f -s - --entitlements ForzaWidget.entitlements "$ex"; done
+          codesign -f -s - --entitlements Forza.entitlements "$APP"
+          sed "s/TEAM_ID_PLACEHOLDER/$TEAM/" ExportOptions.plist > /tmp/ExportOptions.plist
+          xcodebuild -exportArchive -archivePath /tmp/Forza.xcarchive -exportOptionsPlist /tmp/ExportOptions.plist \
+            -exportPath /tmp/export "${AUTH[@]}" 2>&1 | tee /tmp/out/export.log | tail -30
+          cp /tmp/export/*.ipa /tmp/out/Forza.ipa
+          (cd /tmp && rm -rf chk && mkdir chk && cd chk && unzip -q /tmp/out/Forza.ipa && \
+            echo "--- Fähigkeiten im fertigen Paket ---" && codesign -d --entitlements - Payload/Forza.app 2>&1 | tail -20 && \
+            for ex in Payload/Forza.app/PlugIns/*.appex; do [ -e "$ex" ] && codesign -d --entitlements - "$ex" 2>&1 | tail -12; done; true)
+      - name: Prüfen und zu TestFlight hochladen
+        if: steps.req.outputs.mode == 'release'
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          A=(--apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID")
+          xcrun altool --validate-app -f /tmp/out/Forza.ipa -t ios "${A[@]}" 2>&1 | tee /tmp/out/validate.txt
+          grep -qiE "No errors|SUCCEEDED" /tmp/out/validate.txt || { echo "::error::Apple hat das Paket abgelehnt"; exit 1; }
+          xcrun altool --upload-app -f /tmp/out/Forza.ipa -t ios "${A[@]}" 2>&1 | tee /tmp/out/upload.txt
+          grep -qiE "No errors|UPLOAD SUCCEEDED" /tmp/out/upload.txt || { echo "::error::Hochladen fehlgeschlagen"; exit 1; }
+          rm -f /tmp/out/Forza.ipa
+      - name: Schlüssel entfernen
+        if: always()
+        run: rm -rf ~/.appstoreconnect/private_keys
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: forza-ios, path: /tmp/out, retention-days: 7 }
