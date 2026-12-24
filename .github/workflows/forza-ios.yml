@@ -76,6 +76,11 @@ jobs:
           xcrun simctl terminate "$U" de.theis.forza || true; sleep 1
           xcrun simctl launch "$U" de.theis.forza >/dev/null; sleep 10
           xcrun simctl io "$U" screenshot /tmp/out/shots/3-neustart.png
+          xcrun simctl terminate "$U" de.theis.forza || true; sleep 1
+          xcrun simctl launch "$U" de.theis.forza -shotDemo >/dev/null; sleep 11
+          xcrun simctl io "$U" screenshot /tmp/out/shots/4-leiste.png
+          xcrun simctl launch "$U" com.apple.Preferences >/dev/null || true; sleep 4
+          xcrun simctl io "$U" screenshot /tmp/out/shots/5-insel.png
           xcrun simctl spawn "$U" log show --last 5m --predicate 'eventMessage CONTAINS "forza bereit"' --style compact 2>/dev/null | tail -5 > /tmp/out/bereit.txt || true
           xcrun simctl spawn "$U" log show --last 3m --predicate 'process == "Forza"' --style compact 2>/dev/null | tail -4000 > /tmp/out/app-log.txt || true
           xcrun simctl shutdown "$U" || true
