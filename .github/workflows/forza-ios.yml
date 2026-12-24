@@ -92,35 +92,56 @@ jobs:
         working-directory: q/forza-ios
         env:
           TEAM: ${{ secrets.APPLE_TEAM_ID }}
-          # Schlüssel mit Admin-Rolle (wie bei Voce) – Xcodes automatische Signatur in der Cloud braucht ihn
-          ASC_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
-          ASC_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER }}
-          ASC_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APPLE_DIST_P12: ${{ secrets.APPLE_DIST_P12 }}
+          APPLE_DIST_P12_PASSWORD: ${{ secrets.APPLE_DIST_P12_PASSWORD }}
         run: |
-          set -o pipefail
-          mkdir -p ~/.appstoreconnect/private_keys && chmod 700 ~/.appstoreconnect/private_keys
-          K=~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8; printf '%s\n' "$ASC_KEY_P8" > "$K"; chmod 600 "$K"
-          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$K" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+          set -eo pipefail
+          # Manuelle Signatur wie bei Voce: vorhandenes Verteilungszertifikat + per API erzeugte Profile
+          S=$(mktemp -d); KC="$S/ios.keychain-db"
+          printf '%s' "$APPLE_DIST_P12" | tr -d ' \r\n\t' | base64 -D > "$S/dist.p12"
+          KP=$(openssl rand -hex 16); security create-keychain -p "$KP" "$KC"; security set-keychain-settings -lut 7200 "$KC"; security unlock-keychain -p "$KP" "$KC"
+          curl -sSfL https://www.apple.com/certificateauthority/AppleWWDRCAG3.cer -o "$S/w.cer" && security import "$S/w.cer" -k "$KC" >/dev/null 2>&1 || true
+          security import "$S/dist.p12" -k "$KC" -P "${APPLE_DIST_P12_PASSWORD:-}" -T /usr/bin/codesign >/dev/null
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KP" "$KC" >/dev/null
+          security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
+          SER=$(security find-certificate -a -c "Apple Distribution" -p "$KC" | openssl x509 -noout -serial | cut -d= -f2)
+          [ -n "$SER" ] || SER=$(security find-certificate -a -c "iPhone Distribution" -p "$KC" | openssl x509 -noout -serial | cut -d= -f2)
+          IDENT=$(security find-identity -v -p codesigning "$KC" | grep -oE '"(Apple|iPhone) Distribution[^"]*"' | head -1 | tr -d '"')
+          echo "Identität: $IDENT"
+          TEAM=${TEAM:-$(echo "$IDENT" | grep -oE '\([A-Z0-9]{10}\)' | tr -d '()')}
+          python3 "$GITHUB_WORKSPACE/site/tools/asc_forza_profiles.py" "$SER" | tee "$S/prof.txt"
+          PAPP="forza AppStore de.theis.forza"; PWID="forza AppStore de.theis.forza.widget"
+          sed -i '' "s/TEAM_ID_PLACEHOLDER/$TEAM/" Forza.entitlements ForzaWidget.entitlements
           xcodebuild -project Forza.xcodeproj -scheme Forza -configuration Release -destination 'generic/platform=iOS' \
             -archivePath /tmp/Forza.xcarchive DEVELOPMENT_TEAM="$TEAM" CURRENT_PROJECT_VERSION="${{ steps.req.outputs.build }}" \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" archive 2>&1 | tee /tmp/out/archive.log | grep -E "error:|BUILD|ARCHIVE" | head -80
-          # Archiv ist unsigniert: Fähigkeiten (Health, App Group) per Ad-hoc-Signatur eintragen, die echte Signatur macht Apple beim Export
-          APP=/tmp/Forza.xcarchive/Products/Applications/Forza.app
-          for ex in "$APP"/PlugIns/*.appex; do [ -e "$ex" ] && codesign -f -s - --entitlements ForzaWidget.entitlements "$ex"; done
-          codesign -f -s - --entitlements Forza.entitlements "$APP"
-          sed "s/TEAM_ID_PLACEHOLDER/$TEAM/" ExportOptions.plist > /tmp/ExportOptions.plist
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="$IDENT" FORZA_APP_PROFILE="$PAPP" FORZA_WIDGET_PROFILE="$PWID" \
+            OTHER_CODE_SIGN_FLAGS="--keychain $KC" archive 2>&1 | tee /tmp/out/archive.log | grep -E "error:|BUILD|ARCHIVE" | head -80
+          cat > /tmp/ExportOptions.plist <<PL
+          <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict><key>method</key><string>app-store-connect</string><key>teamID</key><string>$TEAM</string>
+          <key>signingStyle</key><string>manual</string><key>uploadSymbols</key><true/>
+          <key>provisioningProfiles</key><dict><key>de.theis.forza</key><string>$PAPP</string><key>de.theis.forza.widget</key><string>$PWID</string></dict>
+          </dict></plist>
+          PL
+          sed -i '' 's/^          //' /tmp/ExportOptions.plist
           xcodebuild -exportArchive -archivePath /tmp/Forza.xcarchive -exportOptionsPlist /tmp/ExportOptions.plist \
-            -exportPath /tmp/export "${AUTH[@]}" 2>&1 | tee /tmp/out/export.log | tail -30
+            -exportPath /tmp/export 2>&1 | tee /tmp/out/export.log | tail -30
           cp /tmp/export/*.ipa /tmp/out/Forza.ipa
           (cd /tmp && rm -rf chk && mkdir chk && cd chk && unzip -q /tmp/out/Forza.ipa && \
             echo "--- Fähigkeiten im fertigen Paket ---" && codesign -d --entitlements - Payload/Forza.app 2>&1 | tail -20 && \
             for ex in Payload/Forza.app/PlugIns/*.appex; do [ -e "$ex" ] && codesign -d --entitlements - "$ex" 2>&1 | tail -12; done; true)
+          security delete-keychain "$KC" || true
       - name: Prüfen und zu TestFlight hochladen
         if: steps.req.outputs.mode == 'release' && steps.asc.outputs.app == 'yes'
         env:
-          ASC_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
-          ASC_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
         run: |
+          mkdir -p ~/.appstoreconnect/private_keys; K=~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8; printf '%s\n' "$ASC_KEY_P8" > "$K"; chmod 600 "$K"
           A=(--apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID")
           xcrun altool --validate-app -f /tmp/out/Forza.ipa -t ios "${A[@]}" 2>&1 | tee /tmp/out/validate.txt
           grep -qiE "No errors|SUCCEEDED" /tmp/out/validate.txt || { echo "::error::Apple hat das Paket abgelehnt"; exit 1; }
