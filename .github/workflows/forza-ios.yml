@@ -34,6 +34,16 @@ jobs:
           ref: ${{ steps.req.outputs.ref }}
           token: ${{ secrets.QUELLE_TOKEN }}
           path: q
+      - name: Apple-Konto prüfen (App-IDs, App-Eintrag)
+        id: asc
+        continue-on-error: true
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          pip3 install -q --break-system-packages pyjwt cryptography 2>/dev/null || pip3 install -q pyjwt cryptography
+          python3 site/tools/asc_forza.py
       - name: Werkzeuge und Projekt
         working-directory: q/forza-ios
         run: |
@@ -69,9 +79,13 @@ jobs:
           xcrun simctl shutdown "$U" || true
           rm -rf /tmp/out/Forza.app
           ls -la /tmp/out/shots
+          # kleine Vorschauen ins Protokoll (Artefakte sind nicht überall abrufbar)
+          for f in /tmp/out/shots/*.png; do sips -Z 420 -s format jpeg -s formatOptions 45 "$f" --out /tmp/p.jpg >/dev/null
+            echo "SHOT $(basename "$f") $(base64 -i /tmp/p.jpg | tr -d '\n')"; done
+          echo "--- App-Protokoll ---"; grep -iE "error|fail|forza" /tmp/out/app-log.txt | tail -30 || true
 
       - name: Archiv bauen (signiert)
-        if: steps.req.outputs.mode == 'release'
+        if: steps.req.outputs.mode == 'release' && steps.asc.outputs.app == 'yes'
         working-directory: q/forza-ios
         env:
           TEAM: ${{ secrets.APPLE_TEAM_ID }}
@@ -98,7 +112,7 @@ jobs:
             echo "--- Fähigkeiten im fertigen Paket ---" && codesign -d --entitlements - Payload/Forza.app 2>&1 | tail -20 && \
             for ex in Payload/Forza.app/PlugIns/*.appex; do [ -e "$ex" ] && codesign -d --entitlements - "$ex" 2>&1 | tail -12; done; true)
       - name: Prüfen und zu TestFlight hochladen
-        if: steps.req.outputs.mode == 'release'
+        if: steps.req.outputs.mode == 'release' && steps.asc.outputs.app == 'yes'
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
