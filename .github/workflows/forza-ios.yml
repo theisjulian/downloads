@@ -92,9 +92,10 @@ jobs:
         working-directory: q/forza-ios
         env:
           TEAM: ${{ secrets.APPLE_TEAM_ID }}
-          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
-          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
-          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          # Schlüssel mit Admin-Rolle (wie bei Voce) – Xcodes automatische Signatur in der Cloud braucht ihn
+          ASC_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER }}
+          ASC_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
         run: |
           set -o pipefail
           mkdir -p ~/.appstoreconnect/private_keys && chmod 700 ~/.appstoreconnect/private_keys
@@ -117,8 +118,8 @@ jobs:
       - name: Prüfen und zu TestFlight hochladen
         if: steps.req.outputs.mode == 'release' && steps.asc.outputs.app == 'yes'
         env:
-          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
-          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER }}
         run: |
           A=(--apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID")
           xcrun altool --validate-app -f /tmp/out/Forza.ipa -t ios "${A[@]}" 2>&1 | tee /tmp/out/validate.txt
