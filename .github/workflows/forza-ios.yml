@@ -87,14 +87,8 @@ jobs:
           rm -rf /tmp/out/Forza.app
           ls -la /tmp/out/shots
           # kleine Vorschauen ins Protokoll (Artefakte sind nicht überall abrufbar)
-          for f in /tmp/out/shots/*.png; do sips -Z 420 -s format jpeg -s formatOptions 45 "$f" --out /tmp/p.jpg >/dev/null
+          for f in /tmp/out/shots/*.png; do sips -Z 640 -s format jpeg -s formatOptions 50 "$f" --out /tmp/p.jpg >/dev/null
             echo "SHOT $(basename "$f") $(base64 -i /tmp/p.jpg | tr -d '\n')"; done
-          # Ausschnitte in voller Auflösung: Leiste unten, Dynamic Island oben
-          for f in 4-leiste 5-insel; do [ -f /tmp/out/shots/$f.png ] || continue
-            H=$(sips -g pixelHeight /tmp/out/shots/$f.png | awk '/pixelHeight/{print $2}'); W=$(sips -g pixelWidth /tmp/out/shots/$f.png | awk '/pixelWidth/{print $2}')
-            if [ $f = 4-leiste ]; then OFF=$((H-300)); else OFF=0; fi
-            sips -c 300 $W --cropOffset $OFF 0 /tmp/out/shots/$f.png --out /tmp/c.png >/dev/null && sips -Z 700 -s format jpeg -s formatOptions 60 /tmp/c.png --out /tmp/p.jpg >/dev/null
-            echo "SHOT crop-$f.png $(base64 -i /tmp/p.jpg | tr -d '\n')"; done
           echo "--- App-Protokoll ---"; cat /tmp/out/bereit.txt || true
           echo "--- Website ---"; curl -s https://theisapps.de/forza/index.html | grep -o 'ui-[a-z]*\.js?v=[0-9a-z]*' | sort -u | tr '\n' ' '
 
