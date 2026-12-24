@@ -73,11 +73,10 @@ jobs:
           xcrun simctl launch "$U" de.theis.forza >/dev/null
           sleep 4; xcrun simctl io "$U" screenshot /tmp/out/shots/1-start.png
           sleep 12; xcrun simctl io "$U" screenshot /tmp/out/shots/2-geladen.png
-          xcrun simctl openurl "$U" "forza://coach" || true
-          sleep 5; xcrun simctl io "$U" screenshot /tmp/out/shots/3-link.png
           xcrun simctl terminate "$U" de.theis.forza || true; sleep 1
           xcrun simctl launch "$U" de.theis.forza >/dev/null; sleep 10
-          xcrun simctl io "$U" screenshot /tmp/out/shots/4-neustart.png
+          xcrun simctl io "$U" screenshot /tmp/out/shots/3-neustart.png
+          xcrun simctl spawn "$U" log show --last 5m --predicate 'eventMessage CONTAINS "forza bereit"' --style compact 2>/dev/null | tail -5 > /tmp/out/bereit.txt || true
           xcrun simctl spawn "$U" log show --last 3m --predicate 'process == "Forza"' --style compact 2>/dev/null | tail -4000 > /tmp/out/app-log.txt || true
           xcrun simctl shutdown "$U" || true
           rm -rf /tmp/out/Forza.app
@@ -85,7 +84,7 @@ jobs:
           # kleine Vorschauen ins Protokoll (Artefakte sind nicht überall abrufbar)
           for f in /tmp/out/shots/*.png; do sips -Z 420 -s format jpeg -s formatOptions 45 "$f" --out /tmp/p.jpg >/dev/null
             echo "SHOT $(basename "$f") $(base64 -i /tmp/p.jpg | tr -d '\n')"; done
-          echo "--- App-Protokoll ---"; grep -E "forza bereit|Fehler|error" /tmp/out/app-log.txt | tail -30 || true
+          echo "--- App-Protokoll ---"; cat /tmp/out/bereit.txt || true
 
       - name: Archiv bauen (signiert)
         if: steps.req.outputs.mode == 'release' && steps.asc.outputs.app == 'yes'
