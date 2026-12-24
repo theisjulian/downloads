@@ -85,6 +85,7 @@ jobs:
           for f in /tmp/out/shots/*.png; do sips -Z 420 -s format jpeg -s formatOptions 45 "$f" --out /tmp/p.jpg >/dev/null
             echo "SHOT $(basename "$f") $(base64 -i /tmp/p.jpg | tr -d '\n')"; done
           echo "--- App-Protokoll ---"; cat /tmp/out/bereit.txt || true
+          echo "--- Website ---"; curl -s https://theisapps.de/forza/index.html | grep -o 'ui-[a-z]*\.js?v=[0-9a-z]*' | sort -u | tr '\n' ' '
 
       - name: Archiv bauen (signiert)
         if: steps.req.outputs.mode == 'release' && steps.asc.outputs.app == 'yes'
